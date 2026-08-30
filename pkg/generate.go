@@ -3,7 +3,6 @@ package pkg
 import (
 	"image/color"
 	"math"
-	"fmt"
 
 	color2 "github.com/lucasb-eyer/go-colorful"
 )
@@ -475,6 +474,14 @@ func defaultTextColors() color.Palette {
 		{R: 0x00, G: 0x80, B: 0x00, A: math.MaxUint8},
 		{R: 0xAE, G: 0x00, B: 0xFF, A: math.MaxUint8},
 		{R: 0x00, G: 0xC8, B: 0x00, A: math.MaxUint8},
+		// New:
+		{R: 0xB4, G: 0x06, B: 0x05, A: math.MaxUint8},
+		{R: 0xEF, G: 0x42, B: 0xB9, A: math.MaxUint8},
+		{R: 0x13, G: 0x13, B: 0xD2, A: math.MaxUint8},
+		{R: 0x0E, G: 0xE8, B: 0xE6, A: math.MaxUint8},
+		{R: 0x82, G: 0x49, B: 0x23, A: math.MaxUint8},
+		{R: 0xFF, G: 0xA2, B: 0xA2, A: math.MaxUint8},
+		{R: 0x99, G: 0xF4, B: 0xB8, A: math.MaxUint8},
 	}
 	for idx := range defaults {
 		p[idx] = defaults[idx]

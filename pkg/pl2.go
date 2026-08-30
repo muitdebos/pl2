@@ -11,7 +11,7 @@ import (
 
 const (
 	numPaletteColors = 256
-	numTextColors    = 13
+	numTextColors    = 20
 )
 
 const (
@@ -24,7 +24,7 @@ const (
 	hueVariations        = 111
 	unknownVariations    = 14
 	maxComponentBlends   = 256
-	textShifts           = 13
+	textShifts           = 20
 	numOtherTransforms 	 = 5 // selected/darkened/r/g/b tones
 	NumTransforms = 1 + // lightLevelVariations +
 		invColorVariations +

@@ -78,3 +78,41 @@ Any contributions are **greatly appreciated**.
 [ds1]: https://github.com/OpenDiablo2/ds1
 [cof]: https://github.com/OpenDiablo2/cof
 [golang]: https://golang.org/dl/
+
+
+the full process looks something like this:
+```bash
+# extract the pl2 file from the mpq
+mpq="/path/to/d2data.mpq"
+pl2Path="data/global/palette/ACT1/Pal.PL2"
+
+smpq -x $mpq "${pl2Path}"
+```
+```bash
+# extract gpl palette from pl2 file
+pl2-to-gpl -pl2 ./${pl2Path} -gpl act1.gpl
+```
+```bash
+# transform the source gpl into a target gpl
+srcGPL=act1.gpl
+
+wget https://lospec.com/palette-list/aurora.gpl
+dstGPL=aurora.gpl
+
+gpl-transform -src $srcGPL -dst $dstGPL -out act1_aurora.gpl
+```
+```bash
+# generate a new PL2 from this transformed gpl palette
+pl2-from-gpl -gpl act1_aurora.gpl -pl2 act1_aurora.gpl
+```
+```bash
+# copy the palette to my d2 dir
+d2path=/path/to/diablo2
+pl2Act1Dir=${d2path}/data/global/palette/Act1
+mkdir -p $pl2Act1Dir
+
+cd $d2path
+
+# start d2
+wine ./Game.exe -d3d -w -direct
+```
